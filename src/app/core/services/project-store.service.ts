@@ -61,7 +61,14 @@ export class ProjectStoreService {
       const tasks = readJson<Task[]>(`tasks_${project.id}`, project.tasks);
       return { ...project, tasks, columns: readJson<string[]>(`columns_${project.id}`, project.columns), progress: calculateProgress(tasks), teamCount: project.members.length, stats: calculateStats(tasks) };
     });
-    if (storedVersion === DATA_VERSION && localStorage.getItem('projects')) return readJson<Project[]>('projects', defaultProjects);
+    if (storedVersion === DATA_VERSION && localStorage.getItem('projects')) {
+      const storedProjects = readJson<Project[]>('projects', defaultProjects);
+      const visibleProjects = storedProjects.filter((project) => project.title.trim().toLowerCase() !== 'ryry');
+      if (visibleProjects.length !== storedProjects.length) {
+        localStorage.setItem('projects', JSON.stringify(visibleProjects));
+      }
+      return visibleProjects;
+    }
     localStorage.setItem('dataVersion', DATA_VERSION);
     localStorage.setItem('projects', JSON.stringify(defaultProjects));
     return defaultProjects;

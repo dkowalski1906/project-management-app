@@ -41,6 +41,19 @@ describe('Project data behavior', () => {
     expect(JSON.parse(localStorage.getItem(`columns_${created.id}`) ?? '[]')).toEqual(['To Do', 'In Progress', 'Done']);
   });
 
+  it('removes the persisted ryry project', () => {
+    localStorage.setItem('dataVersion', '2026-12-21-v1');
+    localStorage.setItem('projects', JSON.stringify([
+      { id: 1, title: 'Keep me', description: '', deadline: '2027-01-01', members: ['u1'], columns: [], tasks: [], progress: 0, teamCount: 1, stats: { todo: 0, doing: 0, done: 0 } },
+      { id: 2, title: 'ryry', description: '', deadline: '2027-01-01', members: ['u1'], columns: [], tasks: [], progress: 0, teamCount: 1, stats: { todo: 0, doing: 0, done: 0 } },
+    ]));
+
+    const store = new ProjectStoreService();
+
+    expect(store.projects().map((project) => project.title)).toEqual(['Keep me']);
+    expect(JSON.parse(localStorage.getItem('projects') ?? '[]').map((project: { title: string }) => project.title)).toEqual(['Keep me']);
+  });
+
   it('applies search, progress, member, deadline, overdue, and sort criteria', () => {
     const store = new ProjectStoreService();
     const projects = store.projects();
