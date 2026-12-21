@@ -87,6 +87,8 @@ npm run build    # Production build in dist/browser
 npm run lint     # ESLint validation
 npm run test     # Vitest tests
 npm run preview  # Serve the production build on port 4173
+npm run build:pages # Create the optimized GitHub Pages output in docs/
+npm run preview:pages # Preview the GitHub Pages output on port 4173
 ```
 
 Build before preview:
@@ -95,6 +97,18 @@ Build before preview:
 npm run build
 npm run preview
 ```
+
+## GitHub Pages Deployment
+
+Run the production Pages build with:
+
+```sh
+npm run build:pages
+```
+
+This creates the static site in `docs/`. The repository also includes `.github/workflows/deploy-pages.yml`, which builds and deploys the Angular app automatically after a push to `main`.
+
+In the GitHub repository settings, open **Pages** and select **GitHub Actions** as the deployment source.
 
 ## Data and Deliverables
 
