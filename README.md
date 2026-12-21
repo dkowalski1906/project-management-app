@@ -1,16 +1,103 @@
-# React + Vite
+﻿# Project Management Dashboard — FIL A1 IHM
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Project Context
 
-Currently, two official plugins are available:
+This repository contains a first-year engineering **FIL A1 IHM (Human–Computer Interaction)** project. The subject is an interface for managing and tracking projects.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+The work follows a project-based, user-centered, participatory, iterative, and continuously evaluated approach. Students act as both users and designers of the system.
 
-## React Compiler
+## Objective and Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The application provides:
 
-## Expanding the ESLint configuration
+- project search, sorting, filtering, and progress tracking;
+- project boards with tasks and Kanban columns;
+- task editing, comments, deadlines, priorities, and assignees;
+- team management and project-member assignment;
+- overview and personal task views;
+- confirmation dialogs, feedback toasts, and dark mode;
+- local browser persistence without a backend.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## UX and IHM Design Process
+
+The project follows an iterative user-centered design process:
+
+1. **Activity analysis:** identify users, project-management needs, and the most important tasks.
+2. **Questionnaire:** collect feedback and expectations from students and potential users.
+3. **Brainstorming:** explore ideas for navigation, project views, task statuses, and interactions.
+4. **Paper interfaces:** create and compare at least two low-fidelity interface proposals.
+5. **Mockups:** transform the selected ideas into visual layouts using Angular and Tailwind concepts.
+6. **Prototypes:** build interactive versions to test project navigation, task management, filters, and team actions.
+7. **User testing:** observe users and experts completing representative tasks and collect their feedback.
+8. **Iterations:** use test observations to improve usability, interface hierarchy, feedback, and terminology.
+9. **Final code:** implement and validate the final demonstrator in Angular and TypeScript.
+
+This process was repeated as a **design–test–improve** loop. Each iteration produced a tangible trace, such as a sketch, mockup, prototype, test observation, or source-code change.
+
+## Angular Architecture
+
+The project uses Angular 21 standalone components and separates responsibilities into small feature folders:
+
+```text
+src/app/
+├── app.component.ts
+├── core/services/          # Shared state and localStorage persistence
+├── models/                 # Typed entities and filtering/sorting logic
+├── shared/components/      # Reusable icons, toasts, and modals
+└── features/
+    ├── dashboard/
+    ├── projects/
+    ├── tasks/
+    ├── users/
+    ├── overview/
+    └── my-tasks/
+```
+
+- `core/services` owns application state and browser storage.
+- `models` defines typed project, task, user, filter, and UI structures.
+- `shared/components` contains reusable interface elements.
+- `features` contains independent screens for the main application areas.
+- `app.component.ts` is the root shell; `src/main.ts` bootstraps the standalone application.
+
+## Requirements
+
+- Node.js 20.19 or newer
+- npm
+
+## Installation and Launch
+
+From the project root:
+
+```sh
+npm install
+npm run dev
+```
+
+Open the local URL printed by Angular CLI, normally:
+
+```text
+http://127.0.0.1:4200/
+```
+
+## Available Commands
+
+```sh
+npm run dev      # Development server
+npm run build    # Production build in dist/browser
+npm run lint     # ESLint validation
+npm run test     # Vitest tests
+npm run preview  # Serve the production build on port 4173
+```
+
+Build before preview:
+
+```sh
+npm run build
+npm run preview
+```
+
+## Data and Deliverables
+
+The application stores its data in browser `localStorage` using `projects`, `users`, `darkMode`, `dataVersion`, `tasks_<projectId>`, and `columns_<projectId>` keys. Data remains local to the current browser profile.
+
+The repository includes the Angular source, documentation, configuration files, focused Vitest tests, and traces that can be extended with paper interfaces, prototypes, screenshots, and user-test observations.
